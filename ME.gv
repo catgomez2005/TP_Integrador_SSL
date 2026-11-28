@@ -1,0 +1,50 @@
+digraph Autómata {
+	rankdir = LR
+    node [shape=circle]
+    
+    "-OUT"//Fuera de cualquier estructura
+    "ID"//Dentro de identificador
+    "LIT"//Dentro de un literal
+    "EOF"//Fin de archivo
+    
+    /*
+        ERRORES: (PREGUNTAR, AGREGAR AL README) 
+        - Caracteres especiales(excepto o) y un 0 solo
+        - CUANDO HAY UN ERROR CORTA EL PROGRAMA
+    */
+    
+    
+    /*
+	𝛴 = ASCII - {@}
+	C∈ ASCII - {0,1,2,3,4,5,6,7,8,9}
+	d∈ {1,2,3,4,5,6,7,8,9}
+	D ∈ {0,1,2,3,4,5,6,7,8,9}
+	o ∈ { (, ), *, [, ] }
+	e ∈ { \t, ' ', \n}
+	
+	*/
+    
+    "-OUT" -> "ID" [label="C / lexema[0]=C"]
+    "-OUT" -> "LIT" [label="d / lexema[0]=d"]
+    "-OUT" -> "-OUT" [label="e /𝜺"]
+    "-OUT" -> "-OUT" [label="; / type_token=SEMICOL"]
+    "-OUT" -> "-OUT" [label="o/ 1. Analizar tipo op 2.type_token=TIPODEOPERADOR"]
+    "-OUT" -> "EOF" [label="𝜺/ type_token=EOF"]
+    
+    
+    "ID" -> "ID" [label="C / lexema[n]=C"]
+    "ID" -> "ID" [label="D/ lexema[n]=D"]
+    //ID se queda en ID cuando se supero el limite del array lexema (n=30), entonces cuando n=31 lexema[n]='/0'
+    "ID" -> "-OUT" [label="o / 1. ungetc() 2. type_token=ID 3.lexema[n]='/0'"]
+    "ID" -> "-OUT" [label="; /  1. ungetc() 2. type_token=ID 3.lexema[n]='/0'"]
+    "ID" -> "-OUT" [label="e /  1. ungetc() 2. type_token=ID 3.lexema[n]='/0'"]
+    "ID" -> "-OUT" [label="𝜺/ type_token=ID"]
+    
+    
+    "LIT" -> "LIT" [label="D / lexema[n]=D"]
+    "LIT" -> "-OUT" [label="e / 1. ungetc() 2. type_token=LIT 3. lexema[n]='/0'"]
+    "LIT" -> "-OUT" [label="o / 1. ungetc() 2. type_token=LIT 3. lexema[n]='/0'"]
+    "LIT" -> "-OUT" [label=";/ 1. ungetc() 2. type_token=LIT 3. lexema[n]='/0'"]
+    "LIT" -> "-OUT" [label="𝜺/type_token=LIT "]
+    
+}

@@ -1,0 +1,42 @@
+/*
+
+	𝛴 = ASCII - {@}
+	C∈ ASCII - {0,1,2,3,4,5,6,7,8,9,@}
+	d∈ {0,1,2,3,4,5,6,7,8,9}
+	o∈ { (, ), *, [, ] }
+	
+*/
+digraph IDENTIFICADORES {
+	rankdir = LR
+    	node [shape=circle]
+	
+	"-"->"+" [label="C"]
+	"+"->"+" [label = "C"]
+	"+"->"+" [label = "d"]
+	
+}
+
+digraph LITERAL {
+	rankdir = LR
+    	node [shape=circle]
+	
+	"-"->"+" [label="d"]
+	"+"->"+" [label = "D"]
+	
+}
+
+digraph OPERADOR {
+	rankdir = LR
+    	node [shape=circle]
+	
+	"-"->"+" [label="o"]
+	
+}
+
+digraph PUNTUADOR {
+	rankdir = LR
+    	node [shape=circle]
+	
+	"-"->"+" [label=";"]
+	
+}

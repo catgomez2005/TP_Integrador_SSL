@@ -1,0 +1,13 @@
+int identificadormuylargoquenosetomacompleto ;
+int a ();
+int b;
+int c [10];
+int *d;
+int **e;
+int ***f;
+int (*g) [12];
+int *h [12];
+void *i ();
+void (*j) ();
+Persona ( * ( *k( ) ) [ ]) ( );
+Cliente ( * (*l [3] )  ( ) ) [5] [];
